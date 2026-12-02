@@ -107,7 +107,7 @@ Untested in game.
 
 Untested in game.
 
-- **Footprint cut back** behind the garage: the ground cleared, levelled and checked for room now ends about 1.5 m past the garage roof instead of about 9 m. More of that land stays as field or grass.
+- **Footprint cut back** behind the garage: the ground cleared, leveled and checked for room now ends about 1.5 m past the garage roof instead of about 9 m. More of that land stays as field or grass.
 
 ## 1.14.3.0 – 2026-11-08 – Waiting fleece comes out
 
@@ -230,7 +230,7 @@ Untested in game.
 
 Untested in game.
 
-- **Pasture can be customised again.** The alpaca fence from the Beans & Alpacas DLC didn't load, so there was no pasture to set when placing the barn. This also caused the "Navigation mesh node not defined" error, because the alpacas' walking area is built from the fence outline.
+- **Pasture can be customized again.** The alpaca fence from the Beans & Alpacas DLC didn't load, so there was no pasture to set when placing the barn. This also caused the "Navigation mesh node not defined" error, because the alpacas' walking area is built from the fence outline.
 - **Shop picture:** transparent background, like the other buildings in the list (the green is gone).
 - **Unchanged:** the mod icon in the mod list.
 

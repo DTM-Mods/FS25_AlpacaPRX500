@@ -39,7 +39,7 @@ Category: Animal Pens > Alpacas
 Price: $268,200
 Monthly upkeep: $268
 Production recipe: alpacas + grass or hay + straw + water -> Alpaca Fleece on pallets (2,000 l or 5,000 l)
-Configurations: colour (13 colours), solar panels (+$82,500)
+Configurations: color (13 colors), solar panels (+$82,500)
 
 Alpaca PRX500 is a large alpaca barn built on the base-game Hörmann barn, with its own covered fleece pallet shed beside it. It holds at least 100 alpacas and comes with a pasture you can customize when you place it. Requires the Beans & Alpacas DLC.
 
@@ -49,7 +49,7 @@ Alpaca PRX500 is a large alpaca barn built on the base-game Hörmann barn, with 
 - Food: grass and hay, the same as sheep on the map (alfalfa, clover and map crops included), 360,000 l; hay adds up to +5% fleece output
 - Straw bedding: 120,000 l, used daily at the pig rate; production 110% when full, falling to 85% when empty
 - Automatic water supply (you pay for the water used); no milk, slurry or manure
-- Optional solar panels on the barn and the garage, 13 colour choices
+- Optional solar panels on the barn and the garage, 13 color choices
 
 How to use: Shop > Animal Pens > Alpacas. Press R at the cabinet to change the pallet size. While this mod is loaded, its food rules apply to every alpaca barn on the map.
 ```

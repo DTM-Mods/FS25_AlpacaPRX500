@@ -60,7 +60,7 @@ function PRXPalletSize:onLoad(savegame)
 end
 
 PRXPalletSize.RANGE = 2.0
-PRXPalletSize.FRONT = 0.8 -- metres in front of the cabinet (its local +z)
+PRXPalletSize.FRONT = 0.8 -- meters in front of the cabinet (its local +z)
 
 function PRXPalletSize.getSpot(self)
     local spec = self[PRXPalletSize.SPEC]

@@ -79,9 +79,15 @@ MIT, see [LICENSE](LICENSE). Anything here that comes from Farming Simulator 25 
   - `PRXRandomCapacity.lua`: herd size.
   - `PRXAlpacaFood.lua`: alpacas eat what sheep eat.
   - `PRXStrawBedding.lua`: straw bedding and its production effect.
+  - `PRXHayBonus.lua`: hay gives up to +5% fleece.
+  - `PRXPalletStack.lua`: pallets stack 2 high, waiting fleece comes out.
+  - `PRXPalletSize.lua`: the pallet size switch at the cabinet.
+  - `PRXAlpacaFence.lua`: the DLC's alpaca fence for the pasture.
 - `PATCH_NOTES.md`: changes per version. Not part of the mod zip.
+- `docs/specs/`: what the mod must do, as numbered requirements. Not part of the mod zip.
+- `tests/`: offline tests that check the requirements: `python tests/run_all.py` (needs `pip install lupa`). Not part of the mod zip.
 
-To build the mod zip, zip the mod files with `modDesc.xml` at the root. Leave out `PATCH_NOTES.md`, `README.md` and `.gitignore`.
+To build the mod zip, zip the mod files with `modDesc.xml` at the root. Leave out `PATCH_NOTES.md`, `README.md`, `.gitignore`, `docs/` and `tests/`.
 
 </details>
 
