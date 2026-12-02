@@ -23,11 +23,13 @@ level sets the fleece production in a straight line from 85% (empty) to 110% (fu
 - **STRAW-020** The hourly production factor is multiplied by 0.85 + 0.25 x the bedding level (fill level /
   capacity, held to 0..1): empty = 85%, half full = 97.5%, full = 110%. The level is the one before this hour's straw
   is taken.
-- **STRAW-021** A barn without straw capacity counts as empty (85%).
+- **STRAW-021** A barn without straw capacity counts as empty (85%), and no straw is taken from its storage.
 
 ## Info screen
 - **STRAW-030** The barn's condition info gets a row "<Straw Bedding> (<factor in %, 1 decimal>% production, <liters
-  per day, 0 decimals> l/day)" whose value is the straw level and whose bar is the bedding level (not inverted).
+  per day, 0 decimals> l/day)" whose value is the straw level and whose bar is the bedding level (not inverted). Only
+  the title "Straw Bedding" comes from the l10n files: the words "production" and "l/day" are English in every
+  language.
 - **STRAW-031** The game's Productivity row shows the real total, the game's productivity x the straw factor x the
   last hay bonus (FOOD-042), as "<percent, 0 decimals> %", instead of stopping at 100%.
 

@@ -31,9 +31,12 @@ DLC's own included.
 ## Effectiveness
 - **FOOD-030** The alpaca Grass group gets the effectiveness of the first sheep group holding grass that has one,
   and the Hay group that of the first such sheep group holding hay; each change is logged as "[Alpaca PRX500] Alpaca '<group>'
-  effectiveness <old>% -> <new>% (same as sheep)". A group keeps its value when the sheep have no such group, and an unchanged value is not logged.
+  effectiveness <old>% -> <new>% (same as sheep)". A group keeps its value when the sheep have no such group, and an
+  unchanged value is not logged.
 - **FOOD-031** The meadow (pasture) row follows the Grass group's effectiveness, so the pasture counts as grass, not
   as hay, and the alpacas still eat from the trough. [manual]
+- **FOOD-032** When one alpaca group serves as both Grass and Hay (FOOD-010), it is set to the sheep's grass value
+  first and then to the sheep's hay value, so it ends with the hay value when the sheep have one.
 
 ## Hay bonus
 - **FOOD-040** The specialization `prxHayBonus` needs the game's husbandry food specialization

@@ -313,6 +313,19 @@ do
     check(notReady[SPEC].big == true, "SWITCH-033 an event for a barn not yet synchronized changes nothing")
     PRXPalletSizeEvent.new(nil, false):run(newConnection(true))
     check(notReady[SPEC].big == true and #SENT == 0, "SWITCH-033 an event for an unknown barn changes and sends nothing")
+
+    -- an object without the pallet size switch: nothing happens (no error)
+    local plain = {getIsSynchronized = function() return true end}
+    PRXPalletSizeEvent.new(plain, false):run(newConnection(true))
+    check(plain.big == nil and #SENT == 0, "SWITCH-033 an event for an object without the switch changes nothing")
+
+    -- on a server: an event for an unknown barn changes nothing but is still passed on to the other clients
+    local onServer = switchBarn()
+    local from = newConnection(false)
+    local unknown = PRXPalletSizeEvent.new(nil, false)
+    unknown:run(from)
+    check(onServer[SPEC].big == true and #SENT == 1 and SENT[1].event == unknown and SENT[1].ignore == from
+        and SENT[1].sendLocal == false, "SWITCH-033 a server passes an event for an unknown barn on to the other clients")
 end
 
 -- SWITCH-034 no farm or admin check

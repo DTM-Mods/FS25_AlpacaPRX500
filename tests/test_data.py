@@ -463,6 +463,11 @@ def test_doors_lights():
     check(len(red) == 8 and all(s[1] == "1" and s[2] == "1 0 0" for s in red), "BARN-062 eight red 150 W lights in group 1")
     tubes = {s[0]: s[1] for s in shared if s[3] == "fluorescentTube50W.xml"}
     check(tubes == {"tubeLight01": "2", "tubeLight02": "1"}, "BARN-062 tubeLight01 always on, tubeLight02 in group 1")
+    real = {q.tag: [(l.get("node"), l.get("groupIndex")) for l in q.findall("light")]
+            for q in lights.findall("realLights/*")}
+    check(real == {"low": [("realLightsLow", "1"), ("stallLampLight", "2")],
+                   "high": [("realLightsHigh", "1"), ("stallLampLightHigh", "2")]},
+          "BARN-062 real lights low and high: realLights in group 1, the stall lamp in group 2")
 
 
 def test_parts():
@@ -479,6 +484,9 @@ def test_parts():
     cab = [p for p in parts if p.get("linkNode") == "controlBox"]
     check(len(cab) == 1 and cab[0].get("filename") == "$data/placeables/rudolfHormann/controlPanel/controlPanel.i3d",
           "SWITCH-002 the game's control panel is loaded at controlBox")
+    doors = [(o.get("node"), o.get("rotationActive")) for o in cab[0].findall("objectChange")] if cab else []
+    check(doors == [("0|0", "0 -120 0"), ("0|1", "0 120 0")],
+          "BARN-073 the control cabinet's two doors are open, turned -120 and 120 degrees")
 
 
 NODE_ATTRS = {"node", "startNode", "endNode", "widthNode", "heightNode", "linkNode", "triggerNode", "teleportNode",
@@ -546,6 +554,7 @@ def test_fleece_pallet():
           "PALLET-002 an empty pallet disappears after 0.35 s")
     base = PAL.find("base")
     size = base.find("size")
+    check(base.findtext("typeDesc") == "$l10n_typeDesc_pallet", "PALLET-007 the type description is the game's pallet text")
     check(base.findtext("filename") == "$data/objects/pallets/woolPallet/woolPallet.i3d",
           "PALLET-003 the game's wool pallet model")
     check((size.get("width"), size.get("length"), size.get("height")) == ("1.3", "0.9", "1.3"),

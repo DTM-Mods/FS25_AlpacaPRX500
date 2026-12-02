@@ -19,6 +19,7 @@ places, and fleece that found no room at shearing comes out as soon as a pallet 
   in the mod. [manual]
 - **PALLET-006** Every node name the pallet's XML uses (the pallet's link node, the wool bags and their tension belt
   nodes, the dynamic mount trigger) has an i3d mapping.
+- **PALLET-007** The pallet's type description is the game's pallet text (`$l10n_typeDesc_pallet`).
 
 ## Stacking
 - **PALLET-010** After the barn loads, every spawn place of every pallet spawner (each spawner once) may build up to

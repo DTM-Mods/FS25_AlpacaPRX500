@@ -27,7 +27,7 @@ barn and the same for every player.
   (MOD-011); without the mod's texts it falls back to that English.
 - **SWITCH-022** The prompt's key is the game's "activate object" action (`ACTIVATE_OBJECT`, R by default), shown
   with very high priority and the prompt's text; it acts when the key goes down (not on release, not while held), and
-  the key is released again when the prompt goes away.
+  its key binding is removed again when the prompt goes away.
 - **SWITCH-023** The prompt is active only while the player is on foot; its distance is measured to a point 1 m above
   the cabinet.
 - **SWITCH-024** Pressing the key opens the game's option dialog titled "Fleece pallet size", with the text "Now:
@@ -47,5 +47,6 @@ barn and the same for every player.
   server, which applies it and passes it on to every other client (not back to the sender). A received change is
   applied without being sent again.
 - **SWITCH-033** The event `PRXPalletSizeEvent` is written as the barn (node object), then the size (bool); an event
-  for a barn that isn't known or not yet synchronized changes nothing.
+  for a barn that isn't known, isn't synchronized yet or has no pallet size switch changes nothing, though a server
+  still passes it on to the other clients.
 - **SWITCH-034** Any player at the cabinet can change the size: there is no farm or admin check.

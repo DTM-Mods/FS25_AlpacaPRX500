@@ -55,7 +55,9 @@ mod's scripts change only what the other areas say.
   (`ACTIVATE_HANDTOOL`) and the game's open/close door texts (gate texts for the two rolling doors and the sliding
   door); the rolling doors take 5 seconds, the others 1.5.
 - **BARN-062** The lights have two groups: group 1 is on at night only, group 2 (the shearing room's tube light
-  `tubeLight01`) is always on. Group 1 has eight red 150 W lights and the other tube light.
+  `tubeLight01`) is always on. Group 1 has eight red 150 W lights and the other tube light. The real lights follow
+  the same groups at low and high light quality: `realLightsLow` and `realLightsHigh` in group 1, the shearing room's
+  stall lamp (`stallLampLight`, `stallLampLightHigh`) in group 2.
 - **BARN-063** The doors move, sound and light the barn the way the base-game barn does. [manual]
 - **BARN-064** `door3` and the sliding door block each other: each one moves only while the other is closed.
 
@@ -66,6 +68,8 @@ mod's scripts change only what the other areas say.
   decorative fleece pallets and the six white pallet lines are game models loaded at run time (all `$data`), so the
   mod ships none of them.
 - **BARN-072** The shearing room, the garage and the pallet bays look right and nothing floats or clips. [manual]
+- **BARN-073** The control cabinet (the game's control panel at `controlBox`) is loaded with its two doors open,
+  turned -120 and 120 degrees.
 
 ## Data integrity
 - **BARN-080** Every node name the barn's XML uses (node, startNode, endNode, linkNode, triggerNode and the other

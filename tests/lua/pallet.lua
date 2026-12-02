@@ -17,13 +17,17 @@ do
     local other = newSpawner(2)
     barn.spec_husbandryPallets.fillTypeIndexToPalletSpawner = {[FillType.ALPACAFLEECE] = shared, [FillType.WOOL] = shared,
         [FillType.MAPCROP] = other}
-    local seen = {}
+    -- each spawn place is an empty proxy, so every assignment (not only the first) goes through __newindex
+    local seen, stored = {}, {}
     for _, spawner in ipairs({shared, other}) do
-        for _, place in ipairs(spawner.spawnPlaces) do
-            setmetatable(place, {__newindex = function(t, k, v)
-                if k == "maxHeight" then seen[t] = (seen[t] or 0) + 1 end
-                rawset(t, k, v)
-            end})
+        for i in ipairs(spawner.spawnPlaces) do
+            spawner.spawnPlaces[i] = setmetatable({}, {
+                __index = function(t, k) return stored[t] ~= nil and stored[t][k] or nil end,
+                __newindex = function(t, k, v)
+                    if k == "maxHeight" then seen[t] = (seen[t] or 0) + 1 end
+                    stored[t] = stored[t] or {}
+                    stored[t][k] = v
+                end})
         end
     end
     raise(barn, "onPostLoad", nil)
