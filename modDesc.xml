@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no" ?>
 <modDesc descVersion="116">
     <author>DTM Mods, PropaineX</author>
-    <version>1.17.2.6</version>
+    <version>1.17.2.7</version>
     <title>
         <en>Alpaca PRX500</en>
     </title>
@@ -24,9 +24,8 @@ Alpaca PRX500 is a large alpaca barn built on the base-game Hörmann barn, with 
 
 How to use: Shop > Animal Pens > Alpacas. Press R at the cabinet to change the pallet size. While this mod is loaded, its food rules apply to every alpaca barn on the map.
 
-Changelog 1.17.2.6:
-- Fixed: the straw bedding row in the barn's info is now in your language.
-- Fixed: alpacas whose grass and hay share one food group keep the right effectiveness.]]></en>
+Changelog 1.17.2.7:
+- Fixed: in multiplayer, the server no longer passes on a pallet size change for a barn it doesn't know.]]></en>
         <de><![CDATA[Kategorie: Tiergehege > Alpakas
 Preis: 268.200 €
 Monatliche Unterhaltskosten: 268 €
@@ -45,9 +44,8 @@ Alpaca PRX500 ist ein großer Alpakastall auf Basis des Hörmann-Stalls aus dem 
 
 Bedienung: Shop > Tiergehege > Alpakas. Am Schaltschrank R drücken, um die Palettengröße zu ändern. Solange dieser Mod aktiv ist, gelten seine Futterregeln für alle Alpakaställe auf der Karte.
 
-Changelog 1.17.2.6:
-- Behoben: Die Zeile zur Stroh-Einstreu in der Stallinfo ist jetzt in deiner Sprache.
-- Behoben: Alpakas, bei denen Gras und Heu in einer Futtergruppe liegen, behalten die richtige Wirksamkeit.]]></de>
+Changelog 1.17.2.7:
+- Behoben: Im Mehrspieler leitet der Server keine Änderung der Palettengröße für einen unbekannten Stall mehr weiter.]]></de>
         <fr><![CDATA[Catégorie : Enclos > Alpagas
 Prix : 268 200 €
 Entretien mensuel : 268 €
@@ -66,9 +64,8 @@ Alpaca PRX500 est une grande étable à alpagas construite sur l'étable Hörman
 
 Utilisation : Boutique > Enclos > Alpagas. Appuyez sur R devant l'armoire pour changer la taille des palettes. Tant que ce mod est chargé, ses règles de nourriture s'appliquent à toutes les étables à alpagas de la carte.
 
-Changelog 1.17.2.6:
-- Corrigé : la ligne de litière de paille dans les infos de l'étable est maintenant dans votre langue.
-- Corrigé : les alpagas dont l'herbe et le foin partagent un groupe d'aliments gardent la bonne efficacité.]]></fr>
+Changelog 1.17.2.7:
+- Corrigé : en multijoueur, le serveur ne transmet plus un changement de taille de palette pour une étable qu'il ne connaît pas.]]></fr>
         <fc><![CDATA[Catégorie : Enclos > Alpagas
 Prix : 268 200 $
 Entretien mensuel : 268 $
@@ -87,9 +84,8 @@ Alpaca PRX500 est une grande étable à alpagas construite sur l'étable Hörman
 
 Utilisation : Magasin > Enclos > Alpagas. Appuyez sur R devant l'armoire pour changer la taille des palettes. Tant que ce mod est chargé, ses règles de nourriture s'appliquent à toutes les étables à alpagas de la carte.
 
-Changelog 1.17.2.6:
-- Corrigé : la ligne de litière de paille dans les infos de l'étable est maintenant dans votre langue.
-- Corrigé : les alpagas dont l'herbe et le foin partagent un groupe d'aliments gardent la bonne efficacité.]]></fc>
+Changelog 1.17.2.7:
+- Corrigé : en multijoueur, le serveur ne transmet plus un changement de taille de palette pour une étable qu'il ne connaît pas.]]></fc>
         <es><![CDATA[Categoría: Recintos de animales > Alpacas
 Precio: 268.200 €
 Mantenimiento mensual: 268 €
@@ -108,9 +104,8 @@ Alpaca PRX500 es un gran establo para alpacas basado en el establo Hörmann del 
 
 Uso: Tienda > Recintos de animales > Alpacas. Pulsa R en el armario para cambiar el tamaño de los palés. Mientras este mod esté cargado, sus reglas de comida se aplican a todos los establos de alpacas del mapa.
 
-Changelog 1.17.2.6:
-- Fixed: the straw bedding row in the barn's info is now in your language.
-- Fixed: alpacas whose grass and hay share one food group keep the right effectiveness.]]></es>
+Changelog 1.17.2.7:
+- Fixed: in multiplayer, the server no longer passes on a pallet size change for a barn it doesn't know.]]></es>
         <ea><![CDATA[Categoría: Corrales de animales > Alpacas
 Precio: $268,200
 Mantenimiento mensual: $268
@@ -129,9 +124,8 @@ Alpaca PRX500 es un gran establo para alpacas basado en el establo Hörmann del 
 
 Uso: Tienda > Corrales de animales > Alpacas. Presiona R en el armario para cambiar el tamaño de los pallets. Mientras este mod esté cargado, sus reglas de comida se aplican a todos los establos de alpacas del mapa.
 
-Changelog 1.17.2.6:
-- Fixed: the straw bedding row in the barn's info is now in your language.
-- Fixed: alpacas whose grass and hay share one food group keep the right effectiveness.]]></ea>
+Changelog 1.17.2.7:
+- Fixed: in multiplayer, the server no longer passes on a pallet size change for a barn it doesn't know.]]></ea>
         <it><![CDATA[Categoria: Recinti per animali > Alpaca
 Prezzo: 268.200 €
 Manutenzione mensile: 268 €
@@ -150,9 +144,8 @@ Alpaca PRX500 è una grande stalla per alpaca basata sulla stalla Hörmann del g
 
 Uso: Negozio > Recinti per animali > Alpaca. Premi R all'armadio per cambiare la dimensione dei pallet. Finché questa mod è caricata, le sue regole sul cibo valgono per tutte le stalle per alpaca della mappa.
 
-Changelog 1.17.2.6:
-- Fixed: the straw bedding row in the barn's info is now in your language.
-- Fixed: alpacas whose grass and hay share one food group keep the right effectiveness.]]></it>
+Changelog 1.17.2.7:
+- Fixed: in multiplayer, the server no longer passes on a pallet size change for a barn it doesn't know.]]></it>
         <pt><![CDATA[Categoria: Cercados de animais > Alpacas
 Preço: 268 200 €
 Manutenção mensal: 268 €
@@ -171,9 +164,8 @@ Alpaca PRX500 é um grande estábulo para alpacas baseado no estábulo Hörmann 
 
 Utilização: Loja > Cercados de animais > Alpacas. Prima R no armário para mudar o tamanho das paletes. Enquanto este mod estiver carregado, as suas regras de alimentação aplicam-se a todos os estábulos de alpacas do mapa.
 
-Changelog 1.17.2.6:
-- Fixed: the straw bedding row in the barn's info is now in your language.
-- Fixed: alpacas whose grass and hay share one food group keep the right effectiveness.]]></pt>
+Changelog 1.17.2.7:
+- Fixed: in multiplayer, the server no longer passes on a pallet size change for a barn it doesn't know.]]></pt>
         <br><![CDATA[Categoria: Currais de animais > Alpacas
 Preço: $268.200
 Manutenção mensal: $268
@@ -192,9 +184,8 @@ Alpaca PRX500 é um grande galpão para alpacas baseado no galpão Hörmann do j
 
 Como usar: Loja > Currais de animais > Alpacas. Pressione R no armário para mudar o tamanho dos pallets. Enquanto este mod estiver carregado, suas regras de alimentação valem para todos os galpões de alpacas do mapa.
 
-Changelog 1.17.2.6:
-- Fixed: the straw bedding row in the barn's info is now in your language.
-- Fixed: alpacas whose grass and hay share one food group keep the right effectiveness.]]></br>
+Changelog 1.17.2.7:
+- Fixed: in multiplayer, the server no longer passes on a pallet size change for a barn it doesn't know.]]></br>
         <nl><![CDATA[Categorie: Dierenverblijven > Alpaca's
 Prijs: € 268.200
 Maandelijks onderhoud: € 268
@@ -213,9 +204,8 @@ Alpaca PRX500 is een grote alpacastal op basis van de Hörmann-stal uit het basi
 
 Gebruik: Winkel > Dierenverblijven > Alpaca's. Druk bij de kast op R om de palletgrootte te wijzigen. Zolang deze mod geladen is, gelden de voerregels voor alle alpacastallen op de kaart.
 
-Changelog 1.17.2.6:
-- Fixed: the straw bedding row in the barn's info is now in your language.
-- Fixed: alpacas whose grass and hay share one food group keep the right effectiveness.]]></nl>
+Changelog 1.17.2.7:
+- Fixed: in multiplayer, the server no longer passes on a pallet size change for a barn it doesn't know.]]></nl>
         <pl><![CDATA[Kategoria: Zagrody dla zwierząt > Alpaki
 Cena: 268 200 €
 Miesięczne utrzymanie: 268 €
@@ -234,9 +224,8 @@ Alpaca PRX500 to duża obora dla alpak zbudowana na bazie obory Hörmann z gry p
 
 Obsługa: Sklep > Zagrody dla zwierząt > Alpaki. Naciśnij R przy szafce, aby zmienić rozmiar palet. Dopóki ten mod jest załadowany, jego zasady paszy obowiązują we wszystkich oborach dla alpak na mapie.
 
-Changelog 1.17.2.6:
-- Fixed: the straw bedding row in the barn's info is now in your language.
-- Fixed: alpacas whose grass and hay share one food group keep the right effectiveness.]]></pl>
+Changelog 1.17.2.7:
+- Fixed: in multiplayer, the server no longer passes on a pallet size change for a barn it doesn't know.]]></pl>
         <cz><![CDATA[Kategorie: Výběhy pro zvířata > Alpaky
 Cena: 268 200 €
 Měsíční údržba: 268 €
@@ -255,9 +244,8 @@ Alpaca PRX500 je velká stáj pro alpaky postavená na stáji Hörmann ze zákla
 
 Ovládání: Obchod > Výběhy pro zvířata > Alpaky. U rozvaděče stiskni R pro změnu velikosti palet. Dokud je tento mód načten, platí jeho pravidla krmení pro všechny stáje pro alpaky na mapě.
 
-Changelog 1.17.2.6:
-- Fixed: the straw bedding row in the barn's info is now in your language.
-- Fixed: alpacas whose grass and hay share one food group keep the right effectiveness.]]></cz>
+Changelog 1.17.2.7:
+- Fixed: in multiplayer, the server no longer passes on a pallet size change for a barn it doesn't know.]]></cz>
         <hu><![CDATA[Kategória: Állattartó helyek > Alpakák
 Ár: 268 200 €
 Havi fenntartási költség: 268 €
@@ -276,9 +264,8 @@ Az Alpaca PRX500 egy nagy alpakaistálló az alapjáték Hörmann istállója al
 
 Használat: Bolt > Állattartó helyek > Alpakák. Nyomd meg az R-t a szekrénynél a raklapméret módosításához. Amíg ez a mod be van töltve, a takarmányszabályai a térkép összes alpakaistállójára érvényesek.
 
-Changelog 1.17.2.6:
-- Fixed: the straw bedding row in the barn's info is now in your language.
-- Fixed: alpacas whose grass and hay share one food group keep the right effectiveness.]]></hu>
+Changelog 1.17.2.7:
+- Fixed: in multiplayer, the server no longer passes on a pallet size change for a barn it doesn't know.]]></hu>
         <ro><![CDATA[Categorie: Țarcuri pentru animale > Alpaca
 Preț: 268.200 €
 Întreținere lunară: 268 €
@@ -297,9 +284,8 @@ Alpaca PRX500 este un grajd mare pentru alpaca, construit pe baza grajdului Hör
 
 Utilizare: Magazin > Țarcuri pentru animale > Alpaca. Apasă R la dulap pentru a schimba mărimea paleților. Cât timp acest mod este încărcat, regulile lui de hrănire se aplică tuturor grajdurilor de alpaca de pe hartă.
 
-Changelog 1.17.2.6:
-- Fixed: the straw bedding row in the barn's info is now in your language.
-- Fixed: alpacas whose grass and hay share one food group keep the right effectiveness.]]></ro>
+Changelog 1.17.2.7:
+- Fixed: in multiplayer, the server no longer passes on a pallet size change for a barn it doesn't know.]]></ro>
         <tr><![CDATA[Kategori: Hayvan Ağılları > Alpakalar
 Fiyat: 268.200 €
 Aylık bakım: 268 €
@@ -318,9 +304,8 @@ Alpaca PRX500, ana oyundaki Hörmann ahırı temel alınarak yapılmış büyük
 
 Kullanım: Mağaza > Hayvan Ağılları > Alpakalar. Paletlerin boyutunu değiştirmek için dolabın yanında R'ye bas. Bu mod yüklü olduğu sürece yem kuralları haritadaki tüm alpaka ahırlarında geçerlidir.
 
-Changelog 1.17.2.6:
-- Fixed: the straw bedding row in the barn's info is now in your language.
-- Fixed: alpacas whose grass and hay share one food group keep the right effectiveness.]]></tr>
+Changelog 1.17.2.7:
+- Fixed: in multiplayer, the server no longer passes on a pallet size change for a barn it doesn't know.]]></tr>
         <ru><![CDATA[Категория: Загоны для животных > Альпаки
 Цена: 268 200 €
 Ежемесячное обслуживание: 268 €
@@ -339,9 +324,8 @@ Alpaca PRX500 — большой хлев для альпак на основе 
 
 Использование: Магазин > Загоны для животных > Альпаки. Нажмите R у шкафа, чтобы изменить размер паллет. Пока этот мод загружен, его правила кормления действуют для всех загонов альпак на карте.
 
-Changelog 1.17.2.6:
-- Fixed: the straw bedding row in the barn's info is now in your language.
-- Fixed: alpacas whose grass and hay share one food group keep the right effectiveness.]]></ru>
+Changelog 1.17.2.7:
+- Fixed: in multiplayer, the server no longer passes on a pallet size change for a barn it doesn't know.]]></ru>
         <uk><![CDATA[Категорія: Загони для тварин > Альпаки
 Ціна: 268 200 €
 Щомісячне обслуговування: 268 €
@@ -360,9 +344,8 @@ Alpaca PRX500 — великий хлів для альпак на основі 
 
 Використання: Магазин > Загони для тварин > Альпаки. Натисніть R біля шафи, щоб змінити розмір палет. Поки цей мод завантажено, його правила годування діють для всіх загонів альпак на карті.
 
-Changelog 1.17.2.6:
-- Fixed: the straw bedding row in the barn's info is now in your language.
-- Fixed: alpacas whose grass and hay share one food group keep the right effectiveness.]]></uk>
+Changelog 1.17.2.7:
+- Fixed: in multiplayer, the server no longer passes on a pallet size change for a barn it doesn't know.]]></uk>
         <da><![CDATA[Kategori: Dyrefolde > Alpakaer
 Pris: 268.200 €
 Månedlig vedligeholdelse: 268 €
@@ -381,9 +364,8 @@ Alpaca PRX500 er en stor alpakastald bygget på Hörmann-stalden fra grundspille
 
 Brug: Butik > Dyrefolde > Alpakaer. Tryk R ved skabet for at ændre pallestørrelsen. Så længe dette mod er indlæst, gælder dets foderregler for alle alpakastalde på kortet.
 
-Changelog 1.17.2.6:
-- Fixed: the straw bedding row in the barn's info is now in your language.
-- Fixed: alpacas whose grass and hay share one food group keep the right effectiveness.]]></da>
+Changelog 1.17.2.7:
+- Fixed: in multiplayer, the server no longer passes on a pallet size change for a barn it doesn't know.]]></da>
         <fi><![CDATA[Kategoria: Eläinaitaukset > Alpakat
 Hinta: 268 200 €
 Kuukausittainen ylläpito: 268 €
@@ -402,9 +384,8 @@ Alpaca PRX500 on suuri alpakkanavetta, joka perustuu peruspelin Hörmann-navetta
 
 Käyttö: Kauppa > Eläinaitaukset > Alpakat. Paina R kaapilla vaihtaaksesi lavakokoa. Niin kauan kuin tämä modi on ladattu, sen rehusäännöt koskevat kaikkia kartan alpakkanavettoja.
 
-Changelog 1.17.2.6:
-- Fixed: the straw bedding row in the barn's info is now in your language.
-- Fixed: alpacas whose grass and hay share one food group keep the right effectiveness.]]></fi>
+Changelog 1.17.2.7:
+- Fixed: in multiplayer, the server no longer passes on a pallet size change for a barn it doesn't know.]]></fi>
         <no><![CDATA[Kategori: Dyreinnhegninger > Alpakkaer
 Pris: 268 200 €
 Månedlig vedlikehold: 268 €
@@ -423,9 +404,8 @@ Alpaca PRX500 er et stort alpakkafjøs bygget på Hörmann-fjøset fra grunnspil
 
 Bruk: Butikk > Dyreinnhegninger > Alpakkaer. Trykk R ved skapet for å endre pallestørrelsen. Så lenge denne moden er lastet, gjelder fôrreglene for alle alpakkafjøs på kartet.
 
-Changelog 1.17.2.6:
-- Fixed: the straw bedding row in the barn's info is now in your language.
-- Fixed: alpacas whose grass and hay share one food group keep the right effectiveness.]]></no>
+Changelog 1.17.2.7:
+- Fixed: in multiplayer, the server no longer passes on a pallet size change for a barn it doesn't know.]]></no>
         <sv><![CDATA[Kategori: Djurhägn > Alpackor
 Pris: 268 200 €
 Månatligt underhåll: 268 €
@@ -444,9 +424,8 @@ Alpaca PRX500 är en stor alpackaladugård byggd på Hörmann-ladugården från 
 
 Användning: Butik > Djurhägn > Alpackor. Tryck R vid skåpet för att byta pallstorlek. Så länge denna mod är laddad gäller dess foderregler för alla alpackaladugårdar på kartan.
 
-Changelog 1.17.2.6:
-- Fixed: the straw bedding row in the barn's info is now in your language.
-- Fixed: alpacas whose grass and hay share one food group keep the right effectiveness.]]></sv>
+Changelog 1.17.2.7:
+- Fixed: in multiplayer, the server no longer passes on a pallet size change for a barn it doesn't know.]]></sv>
         <jp><![CDATA[カテゴリー：動物の囲い > アルパカ
 価格：$268,200
 月額維持費：$268
@@ -465,9 +444,8 @@ Alpaca PRX500は、ベースゲームのHörmann牛舎をもとにした大型�
 
 使い方: ショップ > 動物の囲い > アルパカ。制御盤でRを押すとパレットサイズを変更できます。このModが読み込まれている間、その餌のルールはマップ上のすべてのアルパカ舎に適用されます。
 
-Changelog 1.17.2.6:
-- Fixed: the straw bedding row in the barn's info is now in your language.
-- Fixed: alpacas whose grass and hay share one food group keep the right effectiveness.]]></jp>
+Changelog 1.17.2.7:
+- Fixed: in multiplayer, the server no longer passes on a pallet size change for a barn it doesn't know.]]></jp>
         <kr><![CDATA[카테고리: 동물 우리 > 알파카
 가격: $268,200
 월 유지비: $268
@@ -486,9 +464,8 @@ Alpaca PRX500은 기본 게임의 Hörmann 축사를 바탕으로 만든 대형 
 
 사용법: 상점 > 동물 우리 > 알파카. 제어반에서 R을 눌러 팔레트 크기를 바꿉니다. 이 모드가 로드되어 있는 동안 사료 규칙은 맵의 모든 알파카 축사에 적용됩니다.
 
-Changelog 1.17.2.6:
-- Fixed: the straw bedding row in the barn's info is now in your language.
-- Fixed: alpacas whose grass and hay share one food group keep the right effectiveness.]]></kr>
+Changelog 1.17.2.7:
+- Fixed: in multiplayer, the server no longer passes on a pallet size change for a barn it doesn't know.]]></kr>
         <cs><![CDATA[类别：动物围栏 > 羊驼
 价格：$268,200
 每月维护费：$268
@@ -507,9 +484,8 @@ Alpaca PRX500 是一座以基础游戏中 Hörmann 牛棚为基础建造的大�
 
 使用方法：商店 > 动物围栏 > 羊驼。在控制柜处按 R 更改托盘大小。加载此模组期间，其饲料规则适用于地图上所有的羊驼棚。
 
-Changelog 1.17.2.6:
-- Fixed: the straw bedding row in the barn's info is now in your language.
-- Fixed: alpacas whose grass and hay share one food group keep the right effectiveness.]]></cs>
+Changelog 1.17.2.7:
+- Fixed: in multiplayer, the server no longer passes on a pallet size change for a barn it doesn't know.]]></cs>
         <ct><![CDATA[類別：動物圍欄 > 羊駝
 價格：$268,200
 每月維護費：$268
@@ -528,9 +504,8 @@ Alpaca PRX500 是一座以基礎遊戲中 Hörmann 牛舍為基礎打造的大�
 
 使用方式：商店 > 動物圍欄 > 羊駝。在控制櫃按 R 變更棧板大小。載入此模組期間，其飼料規則適用於地圖上所有的羊駝舍。
 
-Changelog 1.17.2.6:
-- Fixed: the straw bedding row in the barn's info is now in your language.
-- Fixed: alpacas whose grass and hay share one food group keep the right effectiveness.]]></ct>
+Changelog 1.17.2.7:
+- Fixed: in multiplayer, the server no longer passes on a pallet size change for a barn it doesn't know.]]></ct>
         <id><![CDATA[Kategori: Kandang Hewan > Alpaka
 Harga: $268.200
 Biaya perawatan bulanan: $268
@@ -549,9 +524,8 @@ Alpaca PRX500 adalah kandang alpaka besar yang dibangun dari kandang Hörmann di
 
 Cara pakai: Toko > Kandang Hewan > Alpaka. Tekan R di lemari untuk mengubah ukuran palet. Selama mod ini dimuat, aturan pakannya berlaku untuk semua kandang alpaka di peta.
 
-Changelog 1.17.2.6:
-- Fixed: the straw bedding row in the barn's info is now in your language.
-- Fixed: alpacas whose grass and hay share one food group keep the right effectiveness.]]></id>
+Changelog 1.17.2.7:
+- Fixed: in multiplayer, the server no longer passes on a pallet size change for a barn it doesn't know.]]></id>
         <vi><![CDATA[Danh mục: Chuồng động vật > Alpaca
 Giá: $268.200
 Phí bảo trì hàng tháng: $268
@@ -570,9 +544,8 @@ Alpaca PRX500 là chuồng alpaca lớn dựa trên chuồng Hörmann của game
 
 Cách dùng: Cửa hàng > Chuồng động vật > Alpaca. Nhấn R tại tủ để đổi kích thước pallet. Khi mod này được tải, quy tắc thức ăn của nó áp dụng cho mọi chuồng alpaca trên bản đồ.
 
-Changelog 1.17.2.6:
-- Fixed: the straw bedding row in the barn's info is now in your language.
-- Fixed: alpacas whose grass and hay share one food group keep the right effectiveness.]]></vi>
+Changelog 1.17.2.7:
+- Fixed: in multiplayer, the server no longer passes on a pallet size change for a barn it doesn't know.]]></vi>
     </description>
     <iconFilename>icon_AlpacaPRX500.dds</iconFilename>
     <multiplayer supported="true" />

@@ -65,8 +65,9 @@ function PRXAlpacaFence.fenceOnLoad(self, superFunc, savegame)
     -- the fence (and the i3d its xml names) load from the DLC folder; our own folder comes back right after
     local ownDir = self.baseDirectory
     self.baseDirectory = dlcDir
-    superFunc(self, savegame)
+    local result = superFunc(self, savegame)
     self.baseDirectory = ownDir
+    return result
 end
 
 PlaceableHusbandryFence.onLoad = Utils.overwrittenFunction(PlaceableHusbandryFence.onLoad, PRXAlpacaFence.fenceOnLoad)

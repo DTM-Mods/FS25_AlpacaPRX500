@@ -42,7 +42,7 @@ A Farming Simulator 25 placeable by PropaineX: a large alpaca barn with its own 
 - Automatic water (paid).
 - No milk, no slurry.
 - Solar panels as one option for barn and garage.
-- Price $268,200, upkeep $268/day.
+- Price $268,200, upkeep $268 a month.
 
 <!-- dtm-screenshots -->
 

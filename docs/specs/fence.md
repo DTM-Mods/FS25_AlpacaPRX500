@@ -25,3 +25,5 @@ resolves the fence's XML, and the i3d inside it, against the placeable's own fol
   fence from the barn's own folder.
 - **FENCE-023** When placing the barn the pasture fence can be customized, and the alpacas walk on the pasture
   (the navigation mesh builds from the fence). [manual]
+- **FENCE-024** On every path (this barn's fence from the DLC folder, a fallback to the barn's own folder, another
+  placeable) the wrapper returns what the game's fence loading returns.

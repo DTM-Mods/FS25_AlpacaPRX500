@@ -281,12 +281,14 @@ function PRXPalletSizeEvent:writeStream(streamId, connection)
 end
 
 function PRXPalletSizeEvent:run(connection)
+    -- an unknown or not yet synchronized barn, or one without the switch: nothing to apply and nothing to pass on
+    if self.placeable == nil or not self.placeable:getIsSynchronized() or self.placeable.prxSetPalletSize == nil then
+        return
+    end
     if not connection:getIsServer() then
         g_server:broadcastEvent(self, false, connection, self.placeable)
     end
-    if self.placeable ~= nil and self.placeable:getIsSynchronized() and self.placeable.prxSetPalletSize ~= nil then
-        self.placeable:prxSetPalletSize(self.big, true)
-    end
+    self.placeable:prxSetPalletSize(self.big, true)
 end
 
 function PRXPalletSizeEvent.sendEvent(placeable, big, noEventSend)

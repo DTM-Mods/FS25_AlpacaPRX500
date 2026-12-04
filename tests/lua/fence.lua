@@ -102,6 +102,22 @@ do
     check(ours.baseDirectory == MOD_DIR, "FENCE-020 right afterwards it is the barn's own folder again")
 end
 
+-- FENCE-024 every path returns what the game's fence loading returns
+do
+    reset(DLC_DIR)
+    FILES[DLC_DIR .. FENCE] = true
+    check(PlaceableHusbandryFence.onLoad(barn(FENCE), nil) == "fence loaded",
+        "FENCE-024 the DLC path returns what the game's fence loading returns")
+    check(PlaceableHusbandryFence.onLoad(barn(FENCE, "FS25_SomeOtherMod"), nil) == "fence loaded",
+        "FENCE-024 another placeable gets what the game's fence loading returns")
+    reset(DLC_DIR)
+    check(PlaceableHusbandryFence.onLoad(barn(FENCE), nil) == "fence loaded",
+        "FENCE-024 the fallback without the DLC's fence file returns what the game's fence loading returns")
+    reset(nil)
+    check(PlaceableHusbandryFence.onLoad(barn(FENCE), nil) == "fence loaded",
+        "FENCE-024 the fallback without the DLC folder returns what the game's fence loading returns")
+end
+
 -- FENCE-021 DLC folder not found
 do
     reset(nil)

@@ -242,16 +242,28 @@ def test_readme_and_notes():
     food = int(HUS.find("food").get("capacity"))
     straw = int(HUS.find("storage/capacity").get("capacity"))
     full, empty = lua_value("PRXStrawBedding", "FULL_FACTOR"), lua_value("PRXStrawBedding", "EMPTY_FACTOR")
-    check("Holds at least %d alpacas." % lo in readme, "MOD-030 README 'at least 100 alpacas'")
-    check("on %d rows" % rows in readme, "MOD-030 README '6 rows'")
-    check("%s l." % money(food, ",") in readme, "MOD-030 README food 360,000 l")
-    check("Straw bedding: %s l." % money(straw, ",") in readme, "MOD-030 README straw 120,000 l")
+    check("Holds at least %d alpacas." % lo in readme, "MOD-032 README 'at least 100 alpacas'")
+    check("on %d rows" % rows in readme, "MOD-032 README '6 rows'")
+    check("%s l." % money(food, ",") in readme, "MOD-032 README food 360,000 l")
+    check("Straw bedding: %s l." % money(straw, ",") in readme, "MOD-032 README straw 120,000 l")
     check("Production %d%% when full, falling in a straight line to %d%% when empty" % (round(full * 100),
                                                                                        round(empty * 100)) in readme,
-          "MOD-030 README 110% full / 85% empty")
-    check("Price $%s, upkeep $%d/day." % (money(int(STORE.findtext("price")), ","), int(STORE.findtext("dailyUpkeep")))
-          in readme, "MOD-030 README price $268,200 and upkeep $268/day")
+          "MOD-032 README 110% full / 85% empty")
+    check("Price $%s, upkeep $%d a month." % (money(int(STORE.findtext("price")), ","), int(STORE.findtext("dailyUpkeep")))
+          in readme, "MOD-032 README price $268,200 and upkeep $268 a month")
+    check(re.search(r"upkeep[^.\n]*(/ ?day|per day|a day|daily)", readme, re.I) is None,
+          "MOD-032 the README never calls the upkeep per day")
     version = MD.findtext("version")
+    sheet = read(os.path.join("modhub", "README.md"))
+    shown = re.search(r"^\| Version \| (.*) \|$", sheet, re.M)
+    check(shown is not None and re.sub(r"[` ]+", ".", shown.group(1)).strip(".") == version,
+          "MOD-033 the ModHub upload sheet shows the current version %s (found: %s)"
+          % (version, shown and shown.group(1)))
+    for lang, name in (("en", "English"), ("de", "German"), ("fr", "French")):
+        block = re.search(r"^## Description %s\n```text\n(.*?)\n```" % name, sheet, re.M | re.S)
+        text = re.split(r"\n\s*\nChangelog [0-9.]+:", desc(lang).strip())[0]
+        check(block is not None and block.group(1).strip() == text.strip(),
+              "MOD-033 the ModHub sheet's %s text is modDesc's description without the changelog" % name)
     notes = read("PATCH_NOTES.md")
     check(re.search(r"^## %s\b" % re.escape(version), notes, re.M) is not None,
           "MOD-031 PATCH_NOTES.md has a section for the current version")

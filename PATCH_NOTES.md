@@ -4,6 +4,12 @@
 
 # Alpaca PRX500 – Patch notes
 
+## 1.17.2.7
+
+- Fixed: in multiplayer, the server passed a pallet size change for a barn it doesn't know (or that hasn't finished loading) on to every other player. It now drops it, like the players' games already did.
+- The README calls the upkeep $268 a month, the same as the description (GIANTS' "Monthly upkeep"); it said $268/day.
+- Code cleanups without any change in the game: the alpaca fence loading passes on the game's return value, an unused counter removed.
+
 ## 1.17.2.6
 
 - Fixed: the straw bedding row in the barn's info screen ("Straw Bedding (97.5% production, 2,180 l/day)") was partly English in every language; the whole row is now translated (all 27 languages).

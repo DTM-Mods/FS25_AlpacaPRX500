@@ -11,7 +11,7 @@ What to enter in the GIANTS ModHub upload form for this mod. Each text box below
 | Title English | Alpaca PRX500 |
 | Title German | Alpaca PRX500 |
 | Title French | Alpaca PRX500 |
-| Version | `1` `17` `2` `2` |
+| Version | `1` `17` `2` `7` |
 | Author | DTM Mods, PropaineX |
 | Manufacturer | Rudolf Hörmann |
 | Category 1 | Placeable > Animal Pens |
@@ -98,6 +98,6 @@ Utilisation : Boutique > Enclos > Alpagas. Appuyez sur R devant l'armoire pour c
 
 ## Before uploading
 
-- ModHub fills the Description boxes from modDesc.xml, which has descriptions in all 27 game languages (without the changelog); the form only takes English, German and French. Paste the full texts above (with the changelog) over them.
+- ModHub fills the Description boxes from modDesc.xml, which has descriptions in all 27 game languages, each ending with the current version's changelog; the form only takes English, German and French. The texts above are the same descriptions without the changelog: paste them over them for a first upload (ModHub refuses a changelog in the first version), keep modDesc's for an update.
 - While the mod is loaded, it changes the food (grass, hay, meadow) of every alpaca barn on the map, including the DLC's own barns. Your decision whether that is acceptable for a ModHub placeable; testers may flag it.
 - Screenshots: upload [`screenshots/`](screenshots/) (1600x900, unedited in-game shots without UI, `1.jpg` first).

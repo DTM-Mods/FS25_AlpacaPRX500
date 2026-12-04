@@ -293,39 +293,50 @@ do
     check(onClient[SPEC].big == false and #SENT == 0, "SWITCH-032 a received change is applied without being sent again")
 end
 
--- SWITCH-033 the event's stream and unknown barns
+-- SWITCH-035 the event's stream and unknown barns
 do
-    check(EVENT_CLASSES.PRXPalletSizeEvent == PRXPalletSizeEvent, "SWITCH-033 the event class PRXPalletSizeEvent is registered")
+    check(EVENT_CLASSES.PRXPalletSizeEvent == PRXPalletSizeEvent, "SWITCH-035 the event class PRXPalletSizeEvent is registered")
     local barn = switchBarn()
     local stream = newStream()
     PRXPalletSizeEvent.new(barn, false):writeStream(stream, newConnection(false))
     check(#stream.items == 2 and stream.items[1].kind == "nodeObject" and stream.items[1].value == barn
         and stream.items[2].kind == "bool" and stream.items[2].value == false,
-        "SWITCH-033 the event is written as the barn (node object), then the size (bool)")
+        "SWITCH-035 the event is written as the barn (node object), then the size (bool)")
     local ev = PRXPalletSizeEvent.emptyNew()
     ev:readStream(stream, newConnection(true))
     check(ev.placeable == barn and ev.big == false and barn[SPEC].big == false,
-        "SWITCH-033 reading the event reads the barn, then the size, and applies it")
+        "SWITCH-035 reading the event reads the barn, then the size, and applies it")
 
     local notReady = switchBarn({client = true, isServer = false})
     notReady.synchronized = false
     PRXPalletSizeEvent.new(notReady, false):run(newConnection(true))
-    check(notReady[SPEC].big == true, "SWITCH-033 an event for a barn not yet synchronized changes nothing")
+    check(notReady[SPEC].big == true, "SWITCH-035 an event for a barn not yet synchronized changes nothing")
     PRXPalletSizeEvent.new(nil, false):run(newConnection(true))
-    check(notReady[SPEC].big == true and #SENT == 0, "SWITCH-033 an event for an unknown barn changes and sends nothing")
+    check(notReady[SPEC].big == true and #SENT == 0, "SWITCH-035 an event for an unknown barn changes and sends nothing")
 
     -- an object without the pallet size switch: nothing happens (no error)
     local plain = {getIsSynchronized = function() return true end}
     PRXPalletSizeEvent.new(plain, false):run(newConnection(true))
-    check(plain.big == nil and #SENT == 0, "SWITCH-033 an event for an object without the switch changes nothing")
+    check(plain.big == nil and #SENT == 0, "SWITCH-035 an event for an object without the switch changes nothing")
 
-    -- on a server: an event for an unknown barn changes nothing but is still passed on to the other clients
+    -- on a server: an event for an unknown barn, a barn not yet synchronized or an object without the switch
+    -- changes nothing and is not passed on to the other clients
     local onServer = switchBarn()
     local from = newConnection(false)
-    local unknown = PRXPalletSizeEvent.new(nil, false)
-    unknown:run(from)
-    check(onServer[SPEC].big == true and #SENT == 1 and SENT[1].event == unknown and SENT[1].ignore == from
-        and SENT[1].sendLocal == false, "SWITCH-033 a server passes an event for an unknown barn on to the other clients")
+    PRXPalletSizeEvent.new(nil, false):run(from)
+    check(onServer[SPEC].big == true and #SENT == 0,
+        "SWITCH-035 a server doesn't pass an event for an unknown barn on to the other clients")
+    local loading = switchBarn()
+    loading.synchronized = false
+    PRXPalletSizeEvent.new(loading, false):run(from)
+    check(loading[SPEC].big == true and #SENT == 0,
+        "SWITCH-035 a server doesn't pass an event for a barn not yet synchronized on")
+    PRXPalletSizeEvent.new(plain, false):run(from)
+    check(plain.big == nil and #SENT == 0, "SWITCH-035 a server doesn't pass an event for an object without the switch on")
+    -- a known barn still goes out (SWITCH-032), so the checks above can tell the difference
+    PRXPalletSizeEvent.new(onServer, false):run(from)
+    check(onServer[SPEC].big == false and #SENT == 1 and SENT[1].ignore == from,
+        "SWITCH-035 a server still passes on an event for a known, synchronized barn")
 end
 
 -- SWITCH-034 no farm or admin check

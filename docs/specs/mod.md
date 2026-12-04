@@ -58,9 +58,15 @@ alpaca husbandry, plus its own 5,000 l fleece pallet.
   the barn's and the pallet's XML; the author field is the only place.
 
 ## README and patch notes
-- **MOD-030** The README's figures match the data and the scripts: at least 100 alpacas, 6 rows, 360,000 l of
-  food, 120,000 l of straw, 110% when full and 85% when empty, price $268,200 and upkeep $268/day.
+- ~~**MOD-030**~~ Retired in 1.17.2.7, replaced by MOD-032 (the README called the upkeep "$268/day" while the
+  description, following GIANTS' template, calls the same value "Monthly upkeep").
 - **MOD-031** PATCH_NOTES.md has a section for the current version in modDesc.xml (the release notes come from it).
+- **MOD-032** The README's figures match the data and the scripts: at least 100 alpacas, 6 rows, 360,000 l of
+  food, 120,000 l of straw, 110% when full and 85% when empty, price $268,200 and upkeep $268 a month (the store's
+  `dailyUpkeep`, named per month like the description's "Monthly upkeep", MOD-021/022); the README never calls it
+  per day.
+- **MOD-033** The ModHub upload sheet (`modhub/README.md`) shows the current version in modDesc.xml, and its English,
+  German and French texts are modDesc's descriptions of those languages without the changelog.
 
 ## The zip
 - **MOD-040** The build's zip is named `FS25_AlpacaPRX500.zip`: build.yml sets no `zip-name`, so it is the

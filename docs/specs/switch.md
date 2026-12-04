@@ -46,7 +46,9 @@ barn and the same for every player.
 - **SWITCH-032** A change made on the server is sent to every client; a change made on a client is sent to the
   server, which applies it and passes it on to every other client (not back to the sender). A received change is
   applied without being sent again.
-- **SWITCH-033** The event `PRXPalletSizeEvent` is written as the barn (node object), then the size (bool); an event
-  for a barn that isn't known, isn't synchronized yet or has no pallet size switch changes nothing, though a server
-  still passes it on to the other clients.
+- ~~**SWITCH-033**~~ Retired in 1.17.2.7, replaced by SWITCH-035 (a server passed an event for an unknown barn on
+  to the other clients).
 - **SWITCH-034** Any player at the cabinet can change the size: there is no farm or admin check.
+- **SWITCH-035** The event `PRXPalletSizeEvent` is written as the barn (node object), then the size (bool); an event
+  for a barn that isn't known, isn't synchronized yet or has no pallet size switch changes nothing, and a server
+  doesn't pass it on to the other clients either.

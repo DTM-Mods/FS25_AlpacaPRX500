@@ -88,13 +88,11 @@ function PRXPalletStack:onPostLoad(savegame)
         return
     end
     local done = {}
-    local count = 0
     for _, spawner in pairs(spec.fillTypeIndexToPalletSpawner) do
         if not done[spawner] and spawner.spawnPlaces ~= nil then
             done[spawner] = true
             for _, place in ipairs(spawner.spawnPlaces) do
                 place.maxHeight = PRXPalletStack.MAX_HEIGHT
-                count = count + 1
             end
         end
     end
