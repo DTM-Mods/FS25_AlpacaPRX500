@@ -9,6 +9,7 @@
         <e k="prx_pallet5000" v="5,000 L"/>
         <e k="prx_fleecePallet" v="アルパカの毛"/>
         <e k="prx_strawBedding" v="わらの敷料"/>
+        <e k="prx_strawBeddingRow" v="%s（生産 %s%%、%s L/日）"/>
         <e k="prx_function_alpacaPen" v="アルパカの飼育場（100頭以上）"/>
     </elements>
 </l10n>

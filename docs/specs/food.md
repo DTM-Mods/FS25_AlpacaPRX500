@@ -35,8 +35,11 @@ DLC's own included.
   unchanged value is not logged.
 - **FOOD-031** The meadow (pasture) row follows the Grass group's effectiveness, so the pasture counts as grass, not
   as hay, and the alpacas still eat from the trough. [manual]
-- **FOOD-032** When one alpaca group serves as both Grass and Hay (FOOD-010), it is set to the sheep's grass value
-  first and then to the sheep's hay value, so it ends with the hay value when the sheep have one.
+- ~~**FOOD-032**~~ Retired in 1.17.2.6, replaced by FOOD-033 (a group serving as both ended with the sheep's hay
+  value, and the grass value was lost).
+- **FOOD-033** When one alpaca group serves as both Grass and Hay (FOOD-010), it is set once: to the sheep's grass
+  value when it holds grass itself, to the sheep's hay value when it holds only hay. When the sheep have no group for
+  that one, it takes the other value; with neither it keeps its own. At most one change is logged.
 
 ## Hay bonus
 - **FOOD-040** The specialization `prxHayBonus` needs the game's husbandry food specialization

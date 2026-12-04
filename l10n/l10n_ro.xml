@@ -9,6 +9,7 @@
         <e k="prx_pallet5000" v="5.000 l"/>
         <e k="prx_fleecePallet" v="Lână de alpaca"/>
         <e k="prx_strawBedding" v="Așternut de paie"/>
+        <e k="prx_strawBeddingRow" v="%s (%s%% producție, %s l/zi)"/>
         <e k="prx_function_alpacaPen" v="Țarc pentru alpaca (cel puțin 100)"/>
     </elements>
 </l10n>

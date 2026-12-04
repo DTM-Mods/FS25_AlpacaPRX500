@@ -9,6 +9,7 @@
         <e k="prx_pallet5000" v="5 000 l"/>
         <e k="prx_fleecePallet" v="Alpakagyapjú"/>
         <e k="prx_strawBedding" v="Szalmaalom"/>
+        <e k="prx_strawBeddingRow" v="%s (%s%% termelés, %s l/nap)"/>
         <e k="prx_function_alpacaPen" v="Alpakakarám (legalább 100 állat)"/>
     </elements>
 </l10n>

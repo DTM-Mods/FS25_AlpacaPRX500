@@ -9,6 +9,7 @@
         <e k="prx_pallet5000" v="5,000 公升"/>
         <e k="prx_fleecePallet" v="羊駝毛"/>
         <e k="prx_strawBedding" v="稻草墊料"/>
+        <e k="prx_strawBeddingRow" v="%s（產量 %s%%，%s 公升/天）"/>
         <e k="prx_function_alpacaPen" v="羊駝圍欄（至少 100 隻）"/>
     </elements>
 </l10n>

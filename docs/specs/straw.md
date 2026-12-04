@@ -23,13 +23,18 @@ level sets the fleece production in a straight line from 85% (empty) to 110% (fu
 - **STRAW-020** The hourly production factor is multiplied by 0.85 + 0.25 x the bedding level (fill level /
   capacity, held to 0..1): empty = 85%, half full = 97.5%, full = 110%. The level is the one before this hour's straw
   is taken.
-- **STRAW-021** A barn without straw capacity counts as empty (85%), and no straw is taken from its storage.
+- ~~**STRAW-021**~~ Retired in 1.17.2.6, replaced by STRAW-022 (a barn without straw capacity took no straw).
+- **STRAW-022** A barn without straw capacity (none or 0 l) counts as empty (85%), but straw in its storage is still
+  used up as in STRAW-013.
 
 ## Info screen
-- **STRAW-030** The barn's condition info gets a row "<Straw Bedding> (<factor in %, 1 decimal>% production, <liters
-  per day, 0 decimals> l/day)" whose value is the straw level and whose bar is the bedding level (not inverted). Only
-  the title "Straw Bedding" comes from the l10n files: the words "production" and "l/day" are English in every
-  language.
+- ~~**STRAW-030**~~ Retired in 1.17.2.6, replaced by STRAW-032 (the words "production" and "l/day" were English in
+  every language).
+- **STRAW-032** The barn's condition info gets a row whose title is the l10n text `prx_strawBeddingRow` filled with
+  the "Straw Bedding" title, the factor in % (1 decimal) and the liters per day (0 decimals), in English "<Straw
+  Bedding> (<factor>% production, <liters> l/day)", in German "<Stroh-Einstreu> (<factor>% Produktion, <liters>
+  l/Tag)"; without that text it falls back to the English. The row's value is the straw level and its bar is the
+  bedding level (not inverted).
 - **STRAW-031** The game's Productivity row shows the real total, the game's productivity x the straw factor x the
   last hay bonus (FOOD-042), as "<percent, 0 decimals> %", instead of stopping at 100%.
 

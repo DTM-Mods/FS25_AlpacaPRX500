@@ -16,6 +16,8 @@ function PRXStrawBedding.getFactor(ratio)
     return PRXStrawBedding.EMPTY_FACTOR + (PRXStrawBedding.FULL_FACTOR - PRXStrawBedding.EMPTY_FACTOR) * ratio
 end
 PRXStrawBedding.CLIENT_UPDATE_MS = 2000
+-- the condition row's English text (l10n prx_strawBeddingRow): title, factor in %, liters per day
+PRXStrawBedding.ROW_TEXT = "%s (%s%% production, %s l/day)"
 
 function PRXStrawBedding.prerequisitesPresent(specializations)
     return SpecializationUtil.hasSpecialization(PlaceableHusbandry, specializations)
@@ -147,7 +149,7 @@ end
 
 function PRXStrawBedding:updateOutput(superFunc, foodFactor, productionFactor, globalProductionFactor)
     local spec = self[PRXStrawBedding.SPEC]
-    local ratio, fillLevel, capacity = PRXStrawBedding.getRatio(self)
+    local ratio = PRXStrawBedding.getRatio(self)
 
     if self.isServer then
         -- bonus from the bedding as it was this hour, then use some up
@@ -155,10 +157,13 @@ function PRXStrawBedding:updateOutput(superFunc, foodFactor, productionFactor, g
         local amount = (spec.litersPerDay / 24) * adj
         -- take it straight from the barn's storage: removeHusbandryFillLevel only works through a loading station,
         -- and this barn has none (it was removed with milk and slurry)
+        -- what is in the storage counts, even when the barn reports no straw capacity
         local storage = self.spec_husbandry ~= nil and self.spec_husbandry.storage or nil
-        if storage ~= nil and fillLevel > 0 and spec.litersPerDay > 0 then
+        if storage ~= nil and spec.litersPerDay > 0 then
             local current = storage:getFillLevel(spec.fillType) or 0
-            storage:setFillLevel(current - math.min(amount, current), spec.fillType)
+            if current > 0 then
+                storage:setFillLevel(current - math.min(amount, current), spec.fillType)
+            end
         end
         PRXStrawBedding.updateStrawPlane(self)
     end
@@ -184,7 +189,12 @@ function PRXStrawBedding:getConditionInfos(superFunc)
     end
 
     local info = {}
-    info.title = string.format("%s (%s%% production, %s l/day)", spec.title, g_i18n:formatNumber(PRXStrawBedding.getFactor(ratio) * 100, 1), g_i18n:formatNumber(spec.litersPerDay or 0, 0))
+    local rowText = PRXStrawBedding.ROW_TEXT
+    if g_i18n:hasText("prx_strawBeddingRow", self.customEnvironment) then
+        rowText = g_i18n:getText("prx_strawBeddingRow", self.customEnvironment)
+    end
+    info.title = string.format(rowText, spec.title, g_i18n:formatNumber(PRXStrawBedding.getFactor(ratio) * 100, 1),
+        g_i18n:formatNumber(spec.litersPerDay or 0, 0))
     info.value = fillLevel
     info.ratio = ratio
     info.invertedBar = false

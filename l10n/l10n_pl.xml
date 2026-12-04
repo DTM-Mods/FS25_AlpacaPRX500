@@ -9,6 +9,7 @@
         <e k="prx_pallet5000" v="5 000 l"/>
         <e k="prx_fleecePallet" v="Wełna alpaki"/>
         <e k="prx_strawBedding" v="Ściółka ze słomy"/>
+        <e k="prx_strawBeddingRow" v="%s (%s%% produkcji, %s l/dzień)"/>
         <e k="prx_function_alpacaPen" v="Zagroda dla alpak (co najmniej 100)"/>
     </elements>
 </l10n>

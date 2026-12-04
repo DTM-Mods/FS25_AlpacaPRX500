@@ -197,19 +197,49 @@ do
         "FOOD-030 an unchanged weight is not logged")
 end
 
--- FOOD-032 one alpaca group for both: set to the sheep's grass value, then to their hay value
+-- FOOD-033 one alpaca group for both: set once, from what it holds itself
 do
+    -- a group holding only hay gets the sheep's hay value, and only one change is logged
     local only = group("Hay", 0.8, {F.DRYGRASS_WINDROW})
     setup({only}, {group("SheepGrass", 0.6, {F.GRASS_WINDROW}), group("SheepHay", 0.9, {F.DRYGRASS_WINDROW})})
     PRXAlpacaFood.apply()
-    check(only.productionWeight == 0.9, "FOOD-032 one group serving as both ends with the sheep's hay value")
-    check(logged("info", "[Alpaca PRX500] Alpaca 'Hay' effectiveness 80% -> 60% (same as sheep)") == 1
-        and logged("info", "[Alpaca PRX500] Alpaca 'Hay' effectiveness 60% -> 90% (same as sheep)") == 1,
-        "FOOD-032 it is set to the grass value first, then to the hay value")
-    local onlyGrass = group("Grass", 0.8, {F.GRASS_WINDROW})
-    setup({onlyGrass}, {group("SheepGrass", 0.6, {F.GRASS_WINDROW})})
+    check(only.productionWeight == 0.9, "FOOD-033 a group holding only hay gets the sheep's hay value")
+    check(logged("info", "[Alpaca PRX500] Alpaca 'Hay' effectiveness 80% -> 90% (same as sheep)") == 1
+        and logged("info", "[Alpaca PRX500] Alpaca 'Hay' effectiveness 80% -> 60% (same as sheep)") == 0
+        and logged("info", "[Alpaca PRX500] Alpaca 'Hay' effectiveness 60% -> 90% (same as sheep)") == 0,
+        "FOOD-033 it is set once, straight to its value, and one change is logged")
+
+    -- a group holding grass keeps the sheep's grass value (it used to end with the hay value)
+    local grassOnly = group("Grass", 0.8, {F.GRASS_WINDROW})
+    setup({grassOnly}, {group("SheepGrass", 0.6, {F.GRASS_WINDROW}), group("SheepHay", 0.9, {F.DRYGRASS_WINDROW})})
     PRXAlpacaFood.apply()
-    check(onlyGrass.productionWeight == 0.6, "FOOD-032 without a sheep hay group it keeps the sheep's grass value")
+    check(grassOnly.productionWeight == 0.6, "FOOD-033 a group holding grass gets the sheep's grass value, not the hay value")
+    check(logged("info", "[Alpaca PRX500] Alpaca 'Grass' effectiveness 80% -> 60% (same as sheep)") == 1
+        and logged("info", "[Alpaca PRX500] Alpaca 'Grass' effectiveness 60% -> 90% (same as sheep)") == 0,
+        "FOOD-033 the grass value is not overwritten by the hay value")
+
+    -- a group holding both counts as grass
+    local both = group("Forage", 0.8, {F.GRASS_WINDROW, F.DRYGRASS_WINDROW})
+    setup({both}, {group("SheepHay", 0.9, {F.DRYGRASS_WINDROW}), group("SheepGrass", 0.7, {F.GRASS_WINDROW})})
+    PRXAlpacaFood.apply()
+    check(both.productionWeight == 0.7, "FOOD-033 a group holding grass and hay gets the sheep's grass value")
+
+    -- the sheep have no group for what it holds: the other value
+    local hayNoSheepHay = group("Hay", 0.8, {F.DRYGRASS_WINDROW})
+    setup({hayNoSheepHay}, {group("SheepGrass", 0.6, {F.GRASS_WINDROW})})
+    PRXAlpacaFood.apply()
+    check(hayNoSheepHay.productionWeight == 0.6, "FOOD-033 without a sheep hay group a hay-only group takes the grass value")
+    local grassNoSheepGrass = group("Grass", 0.8, {F.GRASS_WINDROW})
+    setup({grassNoSheepGrass}, {group("SheepHay", 0.9, {F.DRYGRASS_WINDROW})})
+    PRXAlpacaFood.apply()
+    check(grassNoSheepGrass.productionWeight == 0.9, "FOOD-033 without a sheep grass group a grass group takes the hay value")
+
+    -- neither: it keeps its own
+    local keep = group("Grass", 0.8, {F.GRASS_WINDROW})
+    setup({keep}, {group("SheepSilage", 0.5, {F.SILAGE})})
+    PRXAlpacaFood.apply()
+    check(keep.productionWeight == 0.8 and logged("info", "[Alpaca PRX500] Alpaca 'Grass' effectiveness 80% -> 50% (same as sheep)") == 0,
+        "FOOD-033 with neither sheep group it keeps its own value")
 end
 
 -- the hay bonus --------------------------------------------------------------------------------------------------

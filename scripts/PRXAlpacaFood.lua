@@ -44,6 +44,8 @@ function PRXAlpacaFood.apply()
         if alpacaGrass == nil and groupHas(group, GRASS) then alpacaGrass = group end
         if alpacaHay == nil and groupHas(group, HAY) then alpacaHay = group end
     end
+    -- when one group has to serve as both, it counts as grass if it holds grass itself (FOOD-033)
+    local holdsGrass = alpacaGrass ~= nil
     alpacaGrass = alpacaGrass or alpacaHay
     alpacaHay = alpacaHay or alpacaGrass
     -- remember the hay group for PRXHayBonus
@@ -99,8 +101,24 @@ function PRXAlpacaFood.apply()
         end
         return nil
     end
-    for _, pair in ipairs({{alpacaGrass, GRASS}, {alpacaHay, HAY}}) do
-        local group, weight = pair[1], sheepWeight(pair[2])
+    local targets
+    if alpacaGrass == alpacaHay then
+        -- one group for both: set it once, from what it holds itself (else from the other value), so neither value
+        -- silently overwrites the other
+        local first, second = GRASS, HAY
+        if not holdsGrass then
+            first, second = HAY, GRASS
+        end
+        local weight = sheepWeight(first)
+        if weight == nil then
+            weight = sheepWeight(second)
+        end
+        targets = {{alpacaGrass, weight}}
+    else
+        targets = {{alpacaGrass, sheepWeight(GRASS)}, {alpacaHay, sheepWeight(HAY)}}
+    end
+    for _, pair in ipairs(targets) do
+        local group, weight = pair[1], pair[2]
         if weight ~= nil and group.productionWeight ~= weight then
             Logging.info("[Alpaca PRX500] Alpaca '%s' effectiveness %d%% -> %d%% (same as sheep)",
                 tostring(group.title), math.floor((group.productionWeight or 0) * 100 + 0.5), math.floor(weight * 100 + 0.5))

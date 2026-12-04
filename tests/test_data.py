@@ -48,7 +48,8 @@ MAPPINGS = {m.get("id"): m.get("node") for m in BARN.iter("i3dMapping")}
 LANGS = ["br", "cs", "ct", "cz", "da", "de", "ea", "en", "es", "fc", "fi", "fr", "hu", "id", "it", "jp", "kr", "nl",
          "no", "pl", "pt", "ro", "ru", "sv", "tr", "uk", "vi"]
 KEYS = ["prx_alpacaPRX500", "prx_palletSizePrompt", "prx_palletSizeTitle", "prx_palletSizeNow", "prx_pallet2000",
-        "prx_pallet5000", "prx_fleecePallet", "prx_strawBedding", "prx_function_alpacaPen"]
+        "prx_pallet5000", "prx_fleecePallet", "prx_strawBedding", "prx_strawBeddingRow",
+        "prx_function_alpacaPen"]
 SCRIPTS = ["PRXAlpacaFood", "PRXAlpacaFence", "PRXRandomCapacity", "PRXStrawBedding", "PRXPalletStack",
            "PRXHayBonus", "PRXPalletSize"]
 
@@ -120,11 +121,12 @@ def test_l10n():
     texts = {}
     for lang in LANGS:
         texts[lang] = l10n(lang)
-        check(sorted(texts[lang]) == sorted(KEYS), "MOD-010 l10n_%s has the nine keys" % lang)
+        check(sorted(texts[lang]) == sorted(KEYS), "MOD-010 l10n_%s has the ten keys" % lang)
     en = texts["en"]
     check(en == {"prx_alpacaPRX500": "Alpaca PRX500",
                  "prx_function_alpacaPen": "Animal pen for alpacas (holds at least 100)",
                  "prx_fleecePallet": "Alpaca Fleece", "prx_strawBedding": "Straw Bedding",
+                 "prx_strawBeddingRow": "%s (%s%% production, %s l/day)",
                  "prx_palletSizePrompt": "Fleece pallet size (now %s)", "prx_palletSizeTitle": "Fleece pallet size",
                  "prx_palletSizeNow": "Now: %s. New fleece pallets spawn at the size you choose.",
                  "prx_pallet2000": "2,000 l", "prx_pallet5000": "5,000 l"}, "MOD-011 the English texts")
@@ -141,6 +143,12 @@ def test_l10n():
         check(t["prx_palletSizePrompt"].count("%s") == 1 and t["prx_palletSizeNow"].count("%s") == 1
               and t["prx_palletSizePrompt"].count("%") == 1 and t["prx_palletSizeNow"].count("%") == 1,
               "MOD-012 %s prompt and dialog text have exactly one %%s" % lang)
+        row = t["prx_strawBeddingRow"]
+        check(row.replace("%%", "").count("%s") == 3 and row.replace("%%", "").count("%") == 3
+              and row.count("%%") == 1 and "" in (row % ("", "2", "3")),
+              "MOD-012 %s straw bedding row has exactly three %%s and one %%%%" % lang)
+    check(texts["de"]["prx_strawBeddingRow"] == "%s (%s%% Produktion, %s l/Tag)",
+          "STRAW-032 the German straw bedding row reads '<title> (<factor>% Produktion, <liters> l/Tag)'")
     check(texts["fc"] != texts["fr"] and texts["fc"]["prx_pallet5000"].endswith("L"),
           "MOD-013 Canadian French differs from French (liter symbol L)")
     seen = {}

@@ -38,7 +38,7 @@ end
 function PRXPalletSize:onLoad(savegame)
     local spec = self[PRXPalletSize.SPEC]
     spec.big = true
-    -- the switch is the control cabinet; show the prompt when the player stands within RANGE of SPOT (in front of it)
+    -- the switch is the control cabinet; show the prompt when the player stands within RANGE of SPOT (any side)
     spec.cabinetNode = self.xmlFile:getValue("placeable.prxPalletSize#cabinetNode", nil, self.components, self.i3dMappings)
     if spec.cabinetNode ~= nil and self.isClient then
         spec.activatable = PRXPalletSizeActivatable.new(self)
@@ -59,8 +59,8 @@ function PRXPalletSize:onLoad(savegame)
     end
 end
 
+-- meters, measured flat from a point 1 m above the cabinet, on any side of it (since 1.16.3.0)
 PRXPalletSize.RANGE = 2.0
-PRXPalletSize.FRONT = 0.8 -- meters in front of the cabinet (its local +z)
 
 function PRXPalletSize.getSpot(self)
     local spec = self[PRXPalletSize.SPEC]

@@ -4,6 +4,12 @@
 
 # Alpaca PRX500 – Patch notes
 
+## 1.17.2.6
+
+- Fixed: the straw bedding row in the barn's info screen ("Straw Bedding (97.5% production, 2,180 l/day)") was partly English in every language; the whole row is now translated (all 27 languages).
+- Fixed: on a map where the alpacas' grass and hay share one food group, that group ended with the sheep's hay effectiveness even when it holds grass. It now takes the value of what it holds (grass first), set once.
+- Fixed: a barn that reports no straw capacity now still uses up the straw in its storage.
+
 ## 1.17.2.5
 
 - Description in GIANTS' ModHub layout (category, price, upkeep or hotkeys at the top).

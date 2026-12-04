@@ -106,7 +106,7 @@ do
     check(#client.storage.sets == 0 and client.storage.levels[FillType.STRAW] == 60000, "STRAW-013 clients take nothing")
 end
 
--- STRAW-020 / STRAW-021 the production factor
+-- STRAW-020 / STRAW-022 the production factor
 do
     check(near(S.getFactor(0), 0.85) and near(S.getFactor(0.5), 0.975) and near(S.getFactor(1), 1.10),
         "STRAW-020 getFactor: empty 85%, half 97.5%, full 110%")
@@ -126,15 +126,18 @@ do
         "STRAW-020 the level is the one before this hour's straw is taken")
     check(near(factorAt(200000, 120000), 1.10), "STRAW-020 the level is held to at most 1")
     check(near(factorAt(5000, 0), 0.85) and near(factorAt(5000, nil), 0.85),
-        "STRAW-021 a barn without straw capacity counts as empty (85%)")
-    -- STRAW-021 nothing is taken from a barn without straw capacity, even with straw in its storage
-    local noCap, ncspec = strawBarn()
-    noCap.strawCapacity = 0
-    noCap.storage.levels[FillType.STRAW] = 5000
-    ncspec.litersPerDay = 2400
-    noCap:updateOutput(1, 1, 1)
-    check(#noCap.storage.sets == 0 and noCap.storage.levels[FillType.STRAW] == 5000,
-        "STRAW-021 no straw is taken from a barn without straw capacity")
+        "STRAW-022 a barn without straw capacity counts as empty (85%)")
+    -- STRAW-022 a barn without straw capacity still uses up the straw in its storage
+    for _, cap in ipairs({0, false}) do
+        local noCap, ncspec = strawBarn()
+        noCap.strawCapacity = cap or nil
+        noCap.storage.levels[FillType.STRAW] = 5000
+        ncspec.litersPerDay = 2400
+        noCap:updateOutput(1, 1, 1)
+        check(#noCap.storage.sets == 1 and noCap.storage.levels[FillType.STRAW] == 5000 - 100,
+            "STRAW-022 straw is taken from a barn without straw capacity (" .. tostring(cap or "nil") .. ") too")
+        check(near(noCap.lastOutput.productionFactor, 0.85), "STRAW-022 and it still counts as empty (85%)")
+    end
     -- clients multiply the same way
     local client = strawBarn({isServer = false})
     client.storage.levels[FillType.STRAW] = 120000
@@ -142,33 +145,41 @@ do
     check(near(client.lastOutput.productionFactor, 1.10), "STRAW-020 the factor does not depend on server or client")
 end
 
--- STRAW-030 the condition info row
+-- STRAW-032 the condition info row, from the l10n text prx_strawBeddingRow
 do
     local barn, spec = strawBarn()
     spec.litersPerDay = 2180.4
     barn.storage.levels[FillType.STRAW] = 60000
     local infos = barn:getConditionInfos()
     local row = infos[#infos]
-    check(spec.title == "Straw Bedding", "STRAW-030 the row's title comes from the l10n text prx_strawBedding")
+    check(spec.title == "Straw Bedding", "STRAW-032 the row's title comes from the l10n text prx_strawBedding")
     check(row.title == "Straw Bedding (97.5% production, 2,180 l/day)",
-        "STRAW-030 the row reads 'Straw Bedding (97.5% production, 2,180 l/day)' (got " .. tostring(row.title) .. ")")
+        "STRAW-032 the row reads 'Straw Bedding (97.5% production, 2,180 l/day)' (got " .. tostring(row.title) .. ")")
     check(row.value == 60000 and near(row.ratio, 0.5) and row.invertedBar == false,
-        "STRAW-030 the value is the straw level and the bar the bedding level, not inverted")
+        "STRAW-032 the value is the straw level and the bar the bedding level, not inverted")
     barn.storage.levels[FillType.STRAW] = 120000
     spec.litersPerDay = 0
     infos = barn:getConditionInfos()
-    check(infos[#infos].title == "Straw Bedding (110.0% production, 0 l/day)", "STRAW-030 full bedding: 110.0%, 0 l/day")
-    -- another language: only the title is translated
-    local saved = TEXTS.prx_strawBedding
+    check(infos[#infos].title == "Straw Bedding (110.0% production, 0 l/day)", "STRAW-032 full bedding: 110.0%, 0 l/day")
+    -- another language: the whole row is translated
+    local savedTitle, savedRow = TEXTS.prx_strawBedding, TEXTS.prx_strawBeddingRow
     TEXTS.prx_strawBedding = "Stroh-Einstreu"
+    TEXTS.prx_strawBeddingRow = "%s (%s%% Produktion, %s l/Tag)"
     local de, dspec = strawBarn()
-    TEXTS.prx_strawBedding = saved
+    TEXTS.prx_strawBedding = savedTitle
     dspec.litersPerDay = 100
     de.storage.levels[FillType.STRAW] = 0
     infos = de:getConditionInfos()
-    check(infos[#infos].title == "Stroh-Einstreu (85.0% production, 100 l/day)",
-        "STRAW-030 only the title is translated; 'production' and 'l/day' stay English (got "
+    TEXTS.prx_strawBeddingRow = savedRow
+    check(infos[#infos].title == "Stroh-Einstreu (85.0% Produktion, 100 l/Tag)",
+        "STRAW-032 in German the row reads 'Stroh-Einstreu (85.0% Produktion, 100 l/Tag)' (got "
         .. tostring(infos[#infos].title) .. ")")
+    -- without the row text it falls back to the English
+    TEXTS.prx_strawBeddingRow = nil
+    infos = de:getConditionInfos()
+    TEXTS.prx_strawBeddingRow = savedRow
+    check(infos[#infos].title == "Stroh-Einstreu (85.0% production, 100 l/day)",
+        "STRAW-032 without the row text it falls back to the English (got " .. tostring(infos[#infos].title) .. ")")
 end
 
 -- STRAW-031 the Productivity row shows the real total

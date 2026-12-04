@@ -25,13 +25,15 @@ alpaca husbandry, plus its own 5,000 l fleece pallet.
 ## Texts
 - **MOD-010** The texts live in `l10n/l10n_<language>.xml` (`<l10n filenamePrefix="l10n/l10n">`): 27 files, one per
   game language (br cs ct cz da de ea en es fc fi fr hu id it jp kr nl no pl pt ro ru sv tr uk vi), each with the
-  same nine keys.
+  same ten keys.
 - **MOD-011** The English texts are: shop name "Alpaca PRX500", shop function "Animal pen for alpacas (holds at
-  least 100)", pallet name "Alpaca Fleece", condition row "Straw Bedding", prompt "Fleece pallet size (now %s)",
+  least 100)", pallet name "Alpaca Fleece", condition row "Straw Bedding" and its line
+  "%s (%s%% production, %s l/day)" (STRAW-032), prompt "Fleece pallet size (now %s)",
   dialog title "Fleece pallet size", dialog text "Now: %s. New fleece pallets spawn at the size you choose." and the
   sizes "2,000 l" and "5,000 l".
 - **MOD-012** Every language writes the two sizes in its own number format (German "5.000 l", French "5 000 l",
-  Russian "5 000 л") and keeps exactly one `%s` in the prompt and in the dialog text.
+  Russian "5 000 л") and keeps exactly one `%s` in the prompt and in the dialog text, and exactly three `%s` and
+  one `%%` in the straw bedding row.
 - **MOD-013** The Canadian French texts differ from the French ones (the liter symbol "L"), so no language file
   copies another.
 - **MOD-014** The mod adds no input bindings, actions or console commands: the pallet size switch uses the game's
